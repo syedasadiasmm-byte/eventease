@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventEase - discover, book and manage weddings, birthdays, seminars and more.">
+    <title>EventEase | Event Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+    <a href="#home" class="logo">Event<span>Ease</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#how">How it works</a>
+        <a href="#dashboard" id="navDashboard" class="hidden">Dashboard</a>
+    </nav>
+
+    <div class="header-actions" id="headerActions"></div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">Weddings · Birthdays · Seminars · Concerts</span>
+        <h1>Make Your Events<br><span>Memorable!</span></h1>
+        <p>
+            Discover amazing events, book your favorite events
+            and manage your bookings and payments easily - all in one place.
+        </p>
+        <div class="hero-buttons">
+            <a href="#events" class="btn">Explore Events</a>
+            <button class="btn btn-ghost" data-action="open-auth" data-mode="register">Create Free Account</button>
+        </div>
+        <ul class="hero-stats" id="heroStats">
+            <li><strong id="statEvents">-</strong><span>Events</span></li>
+            <li><strong id="statCities">-</strong><span>Cities</span></li>
+            <li><strong id="statSeats">-</strong><span>Seats open</span></li>
+        </ul>
+    </div>
+</section>
+
+<section id="events" class="section">
+    <h2>Our Available Events</h2>
+    <p class="section-sub">Pick a package, book in seconds and track everything from your dashboard.</p>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search by event or city..." aria-label="Search events">
+        <div class="chips" id="categoryChips"></div>
+    </div>
+
+    <div id="eventContainer" class="event-container">
+        <div class="loading">Loading events...</div>
+    </div>
+</section>
+
+<section id="how" class="section alt">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step"><span>1</span><h3>Create an account</h3><p>Register in under a minute with your email and phone number.</p></div>
+        <div class="step"><span>2</span><h3>Choose &amp; book</h3><p>Select an event and package. Your seat is reserved instantly.</p></div>
+        <div class="step"><span>3</span><h3>Pay &amp; get confirmed</h3><p>Pay with JazzCash, EasyPaisa or bank transfer; the organizer confirms your booking.</p></div>
+    </div>
+</section>
+
+<section id="dashboard" class="section dashboard-section">
+    <h2>My Dashboard</h2>
+    <div id="dashboardContent" class="dashboard-box">
+        <p class="muted">Please login to view your dashboard.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">Event<span>Ease</span></div>
+    <p>© 2026 Event Management System. All Rights Reserved.</p>
+</footer>
+
+<!-- Modal container (filled by script.js) -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
