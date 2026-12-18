@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventEase - discover, book and manage weddings, birthdays, seminars and more.">
+    <title>EventEase | Event Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* ==================================
+   EVENTEASE - STYLES
+   ================================== */
+:root {
+    --green-900: #1b2e2a;
+    --green-800: #243B36;
+    --green-600: #52796F;
+    --green-100: #e4ece8;
+    --gold: #DDBB83;
+    --gold-dark: #A47B43;
+    --cream: #F8F5EF;
+    --line: #E5DDCF;
+    --text: #243B36;
+    --muted: #68756D;
+    --danger: #b3412f;
+    --white: #fff;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(36, 59, 54, 0.10);
+    --shadow-lg: 0 14px 34px rgba(36, 59, 54, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll { overflow: hidden; }
+
+h1, h2, h3, h4, h5, .logo { font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; }
+
+a { color: var(--green-600); }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+
+/* ---------- HEADER ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--green-800);
+    color: var(--white);
+    padding: 14px 6%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+.logo span { color: var(--gold); }
+
+#mainNav { display: flex; gap: 6px; margin-right: auto; }
+#mainNav a {
+    color: #e9efec;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+#mainNav a:hover { color: var(--gold); background: rgba(255, 255, 255, 0.07); }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 5px 12px 5px 5px;
+    border-radius: 30px;
+}
+.user-pill .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold); color: var(--green-800);
+    display: grid; place-items: center; font-weight: 700;
+}
+.user-pill em {
+    font-style: normal; font-size: 11px; font-weight: 600;
+    background: var(--gold); color: var(--green-800);
+    padding: 2px 8px; border-radius: 20px;
+}
+.user-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    font-size: 26px;
+    padding: 0 6px;
+    margin-left: auto;
+}
+
+/* ---------- BUTTONS ---------- */
+button { font-family: inherit; cursor: pointer; border: none; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-800);
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.2s;
+}
+.btn:hover { background: #c9a66b; transform: translateY(-2px); }
+.btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 12px 26px;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--white); }
+
+.btn-sm {
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+    background: var(--green-100);
+    color: var(--green-800);
+}
+.btn-sm.primary { background: var(--green-600); color: var(--white); }
+.btn-sm.primary:hover:not(:disabled) { background: var(--green-800); }
+.btn-sm.gold { background: var(--gold); color: var(--green-800); }
+.btn-sm.gold:hover { background: #c9a66b; }
+.btn-sm.ghost { background: transparent; border: 1px solid var(--line); color: var(--green-800); }
+.btn-sm.ghost:hover:not(:disabled) { background: var(--cream); border-color: var(--green-600); }
+.btn-sm.ghost-light { background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); color: var(--white); }
+.btn-sm.ghost-light:hover { background: rgba(255, 255, 255, 0.12); }
+.btn-sm.danger { background: var(--danger); color: var(--white); }
+.btn-sm.danger-text { color: var(--danger); }
+.btn-sm.block { display: block; width: 100%; }
+
+/* ---------- HERO ---------- */
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(221, 187, 131, 0.22), transparent 45%),
+        linear-gradient(120deg, #1b2e2a, #243B36 45%, #52796F);
+    color: var(--white);
+    padding: 90px 8% 80px;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+}
+.hero-content { max-width: 640px; }
+.eyebrow {
+    display: inline-block;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(221, 187, 131, 0.5);
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+}
+.hero h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.15; margin-bottom: 20px; }
+.hero h1 span { color: var(--gold); }
+.hero p { font-size: 18px; line-height: 1.7; margin-bottom: 32px; color: #e1e9e5; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats { list-style: none; display: flex; gap: 38px; margin-top: 44px; flex-wrap: wrap; }
+.hero-stats li { display: flex; flex-direction: column; }
+.hero-stats strong { font-family: 'Poppins', sans-serif; font-size: 30px; color: var(--gold); line-height: 1.1; }
+.hero-stats span { font-size: 13px; color: #c9d6d0; }
+
+/* ---------- SECTIONS ---------- */
+.section { padding: 76px 7%; text-align: center; }
+.section.alt { background: #fff; }
+.section h2 { font-size: 32px; margin-bottom: 8px; }
+.section-sub { color: var(--muted); margin-bottom: 30px; }
+
+/* ---------- TOOLBAR ---------- */
+.toolbar {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+}
+input, select, textarea {
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--text);
+    padding: 12px 14px;
+    border: 1px solid #d8d8ce;
+    border-radius: 9px;
+    background: var(--white);
+    width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(82, 121, 111, 0.18); }
+.toolbar input[type=search] { max-width: 320px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--green-800);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.chip:hover { border-color: var(--green-600); }
+.chip.on { background: var(--green-800); color: var(--white); border-color: var(--green-800); }
+
+/* ---------- EVENT CARDS ---------- */
+.event-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 26px;
+    text-align: left;
+}
+.event-card {
+    background: var(--white);
+    padding: 24px 22px 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+.event-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.event-card.is-past { opacity: 0.65; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-100), #f3e8d0);
+    display: grid; place-items: center; font-size: 28px;
+}
+.cat-tag {
+    font-size: 12px; font-weight: 600;
+    background: var(--green-100); color: var(--green-600);
+    padding: 4px 12px; border-radius: 20px;
+}
+.event-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--green-800); }
+.meta { color: var(--muted); font-size: 14.5px; margin: 3px 0; }
+.desc {
+    color: #55645d; font-size: 14px; margin: 12px 0 4px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.seats { margin: 14px 0 6px; }
+.seats .bar { height: 7px; background: var(--green-100); border-radius: 10px; overflow: hidden; }
+.seats .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--green-600), var(--gold)); border-radius: 10px; }
+.seats small { color: var(--muted); font-size: 12.5px; }
+.price { color: var(--gold-dark); font-size: 19px; font-weight: 700; margin: 10px 0 14px; font-family: 'Poppins', sans-serif; }
+.event-card select { margin-bottom: 14px; }
+.event-card .btn-sm.block { margin-top: auto; padding: 12px; }
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 34px 20px;
+    background: var(--white);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+.error-box { color: var(--danger); border-color: #e7b9b0; background: #fdf4f2; }
+.loading { grid-column: 1 / -1; padding: 40px; color: var(--muted); text-align: center; }
+
+/* ---------- HOW IT WORKS ---------- */
+.steps { max-width: 960px; margin: 34px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+.step { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 24px; }
+.step span {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-800); color: var(--gold); font-weight: 700; font-family: 'Poppins', sans-serif; margin-bottom: 14px;
+}
+.step h3 { font-size: 18px; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: 14.5px; }
+
+/* ---------- DASHBOARD ---------- */
+.dashboard-section { background: #edefe8; }
+.dashboard-box {
+    background: var(--white);
+    max-width: 1050px;
+    margin: 28px auto 0;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+.dashboard-box > .muted { margin-bottom: 16px; }
+.dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.dash-head h3 { font-size: 23px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.stat { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+.stat span { font-size: 13px; color: var(--muted); }
+.stat strong { font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--green-800); }
+
+.sub-title { font-size: 18px; margin-bottom: 14px; }
+.tab-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab-head .sub-title { margin-bottom: 0; }
+.tab-head select { width: auto; padding: 8px 12px; }
+
+.tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px; overflow-x: auto; }
+.tabs button {
+    background: transparent; color: var(--muted); font-weight: 600; font-size: 14.5px;
+    padding: 10px 18px; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+}
+.tabs button:hover { color: var(--green-800); }
+.tabs button.on { color: var(--green-800); border-bottom-color: var(--gold-dark); }
+
+.booking-list { display: grid; gap: 14px; }
+.booking-card {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+}
+.booking-card.dim { opacity: 0.7; }
+.booking-card h5 { font-size: 17px; margin-bottom: 6px; }
+.booking-card p { font-size: 14.5px; color: #4d5f58; margin: 3px 0; }
+.booking-card .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.booking-card small { color: var(--muted); }
+.note-line { color: var(--danger) !important; font-size: 13.5px !important; }
+.booking-actions { display: flex; gap: 8px; align-items: center; }
+
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: 20px; white-space: nowrap; }
+.st-pending, .pay-unpaid, .pay-pay-later { background: #fdf0d5; color: #8a6414; }
+.st-confirmed, .pay-paid { background: #d9efe3; color: #1d6b43; }
+.st-cancelled, .pay-refund-due { background: #f8dfda; color: #9c3322; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--green-800); color: var(--white); text-align: left; padding: 12px 14px; font-weight: 600; white-space: nowrap; }
+td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+tbody tr:hover { background: #fbf9f4; }
+.row-actions { white-space: nowrap; }
+.row-actions .btn-sm { padding: 6px 12px; font-size: 13px; margin-right: 4px; }
+td select { width: auto; padding: 6px 10px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* ---------- MODAL ---------- */
+.modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(20, 34, 30, 0.6);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 5vh 16px; overflow-y: auto;
+    animation: fade 0.2s;
+}
+.modal {
+    position: relative; background: var(--white); border-radius: 16px;
+    width: 100%; max-width: 440px; padding: 30px; text-align: left;
+    box-shadow: var(--shadow-lg); animation: pop 0.25s;
+}
+.modal.wide { max-width: 640px; }
+.modal h3 { font-size: 21px; margin-bottom: 14px; }
+.modal-x { position: absolute; top: 12px; right: 14px; background: transparent; font-size: 28px; color: var(--muted); line-height: 1; }
+.modal-x:hover { color: var(--green-800); }
+.modal label { display: block; font-size: 13.5px; font-weight: 600; color: var(--green-800); margin-bottom: 14px; }
+.modal label input:not([type=radio]), .modal label select, .modal label textarea { margin-top: 6px; font-weight: 400; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.form-error { color: var(--danger); font-size: 13.5px; min-height: 18px; margin-bottom: 10px; }
+.note { background: #fdf0d5; color: #7a5a14; padding: 10px 14px; border-radius: 9px; font-size: 14px; margin-bottom: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pkg-head { font-weight: 600; font-size: 13.5px; margin: 4px 0 8px; }
+.pkg-head small { font-weight: 400; color: var(--muted); }
+.pkg-row { margin-bottom: 8px; }
+
+.auth-tabs { display: flex; background: var(--cream); border-radius: 10px; padding: 4px; margin: 6px 24px 20px 0; }
+.auth-tabs button { flex: 1; background: transparent; padding: 9px; border-radius: 8px; font-weight: 600; color: var(--muted); }
+.auth-tabs button.on { background: var(--white); color: var(--green-800); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1); }
+
+.summary { display: flex; gap: 14px; align-items: center; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+.summary-icon { font-size: 34px; }
+.summary p { font-size: 14px; color: var(--muted); margin: 2px 0; }
+.total { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.total strong { font-family: 'Poppins', sans-serif; font-size: 22px; color: var(--gold-dark); }
+
+.pay-options { display: grid; gap: 8px; margin: 16px 0 0; }
+.modal .pay-option { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 500; }
+.pay-option input { width: auto; margin: 0; accent-color: var(--green-600); }
+.pay-option:has(input:checked) { border-color: var(--green-600); background: var(--green-100); }
+
+.icon-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.modal .icon-pick label { margin: 0; }
+.icon-pick input { position: absolute; opacity: 0; width: 0; height: 0; padding: 0; }
+.icon-pick span { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; font-size: 20px; cursor: pointer; font-weight: 400; }
+.icon-pick input:checked + span { border-color: var(--green-600); background: var(--green-100); box-shadow: 0 0 0 2px var(--green-600); }
+.icon-pick input:focus-visible + span { outline: 3px solid var(--gold); }
+
+/* ---------- TOAST ---------- */
+.toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: grid; gap: 10px; max-width: calc(100vw - 36px); }
+.toast {
+    background: var(--green-800); color: var(--white); padding: 13px 18px; border-radius: 10px;
+    box-shadow: var(--shadow-lg); font-size: 14.5px; border-left: 5px solid var(--gold);
+    animation: slide 0.3s; max-width: 380px;
+}
+.toast.error { background: #7d2a1d; border-left-color: #ffb4a6; }
+.toast.info { background: #3d4f4a; }
+.toast.out { opacity: 0; transform: translateX(30px); transition: 0.3s; }
+
+/* ---------- FOOTER ---------- */
+footer { background: var(--green-800); color: #cfdad5; text-align: center; padding: 30px 20px; }
+footer .logo { color: var(--white); font-size: 22px; margin-bottom: 6px; }
+footer p { font-size: 14px; }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 860px) {
+    .menu-btn { display: block; }
+    .site-header { flex-wrap: wrap; padding: 12px 5%; gap: 10px; }
+    #mainNav, .header-actions { display: none; width: 100%; }
+    .site-header.menu-open #mainNav { display: flex; flex-direction: column; margin: 0; }
+    .site-header.menu-open .header-actions { display: flex; flex-wrap: wrap; padding-bottom: 6px; }
+    .hero { padding: 60px 6% 56px; min-height: 0; }
+    .hero p { font-size: 16px; }
+    .section { padding: 54px 5%; }
+    .dashboard-box { padding: 20px 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .modal { padding: 24px 20px; }
+
+    /* tables become stacked cards */
+    .table-wrap { border: none; overflow: visible; }
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; padding: 6px 0; }
+    td { border: none; display: flex; justify-content: space-between; gap: 14px; text-align: right; padding: 8px 14px; }
+    td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; }
+    td.row-actions { justify-content: flex-end; }
+    td.row-actions::before { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+    <a href="#home" class="logo">Event<span>Ease</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#how">How it works</a>
+        <a href="#dashboard" id="navDashboard" class="hidden">Dashboard</a>
+    </nav>
+
+    <div class="header-actions" id="headerActions"></div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">Weddings · Birthdays · Seminars · Concerts</span>
+        <h1>Make Your Events<br><span>Memorable!</span></h1>
+        <p>
+            Discover amazing events, book your favorite events
+            and manage your bookings and payments easily - all in one place.
+        </p>
+        <div class="hero-buttons">
+            <a href="#events" class="btn">Explore Events</a>
+            <button class="btn btn-ghost" data-action="open-auth" data-mode="register">Create Free Account</button>
+        </div>
+        <ul class="hero-stats" id="heroStats">
+            <li><strong id="statEvents">-</strong><span>Events</span></li>
+            <li><strong id="statCities">-</strong><span>Cities</span></li>
+            <li><strong id="statSeats">-</strong><span>Seats open</span></li>
+        </ul>
+    </div>
+</section>
+
+<section id="events" class="section">
+    <h2>Our Available Events</h2>
+    <p class="section-sub">Pick a package, book in seconds and track everything from your dashboard.</p>
+
+    <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search by event or city..." aria-label="Search events">
+        <div class="chips" id="categoryChips"></div>
+    </div>
+
+    <div id="eventContainer" class="event-container">
+        <div class="loading">Loading events...</div>
+    </div>
+</section>
+
+<section id="how" class="section alt">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step"><span>1</span><h3>Create an account</h3><p>Register in under a minute with your email and phone number.</p></div>
+        <div class="step"><span>2</span><h3>Choose &amp; book</h3><p>Select an event and package. Your seat is reserved instantly.</p></div>
+        <div class="step"><span>3</span><h3>Pay &amp; get confirmed</h3><p>Pay with JazzCash, EasyPaisa or bank transfer; the organizer confirms your booking.</p></div>
+    </div>
+</section>
+
+<section id="dashboard" class="section dashboard-section">
+    <h2>My Dashboard</h2>
+    <div id="dashboardContent" class="dashboard-box">
+        <p class="muted">Please login to view your dashboard.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">Event<span>Ease</span></div>
+    <p>© 2026 Event Management System. All Rights Reserved.</p>
+</footer>
+
+<!-- Modal container (filled by script.js) -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+// ==================================
+// EVENTEASE - FRONTEND (talks to the Node.js backend through /api)
+// ==================================
+(() => {
+    'use strict';
+
+    // ---------- Settings ----------
+    // Opened through the Node server (http://localhost:3000)  -> same origin, no setup needed.
+    // Opened through VS Code Live Server (port 5500) or file:// -> use the backend on port 3000.
+    // To point at another backend, put  <script>window.EVENTEASE_API = "http://host:port";</script>  before script.js.
+    const LIVE_SERVER_PORTS = ['5500', '5501', '5502', '5503', '5173', '8080'];
+    const API_BASE =
+        window.EVENTEASE_API !== undefined
+            ? window.EVENTEASE_API
+            : (location.protocol === 'file:' || LIVE_SERVER_PORTS.includes(location.port))
+                ? 'http://localhost:3000'
+                : '';
+
+    const PAY_METHODS = ['JazzCash', 'EasyPaisa', 'Bank Transfer', 'Cash on Event Day'];
+    const ICONS = ['🎉', '💍', '🎂', '🎓', '💼', '🎤', '🎨', '🎵', '🍽️', '🏆', '🎪', '🌙'];
+    const ROLE_LABEL = { user: 'User', organizer: 'Organizer', admin: 'Admin' };
+
+    // ---------- Helpers ----------
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+    const esc = (value) =>
+        String(value ?? '').replace(/[&<>"']/g, (c) =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const money = (n) => 'Rs. ' + Number(n || 0).toLocaleString('en-PK');
+
+    function fmtDate(iso) {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function storeGet(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function storeSet(key, value) {
+        try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* ignore */ }
+    }
+
+    // ---------- State ----------
+    const state = {
+        token: storeGet('eventease_token'),
+        user: null,
+        events: [],
+        categories: [],
+        search: '',
+        category: 'All',
+        bookings: [],
+        stats: null,
+        users: [],
+        tab: 'events',
+        bookingFilter: 'All',
+    };
+
+    // ---------- API ----------
+    async function api(path, { method = 'GET', body } = {}) {
+        const headers = {};
+        if (body !== undefined) headers['Content-Type'] = 'application/json';
+        if (state.token) headers.Authorization = 'Bearer ' + state.token;
+
+        let res;
+        try {
+            res = await fetch(API_BASE + '/api' + path, {
+                method,
+                headers,
+                body: body !== undefined ? JSON.stringify(body) : undefined,
+            });
+        } catch {
+            throw new Error('Cannot reach the server. Please start the backend with "npm start" and try again.');
+        }
+
+        let data = null;
+        try { data = await res.json(); } catch { /* no body */ }
+
+        if (!res.ok) {
+            if (res.status === 401 && state.token && !path.startsWith('/auth/login')) {
+                clearSession();
+                toast('Your session expired. Please login again.', 'error');
+                renderHeader();
+                loadDashboard();
+            }
+            throw new Error((data && data.error) || 'Request failed (' + res.status + ').');
+        }
+        return data;
+    }
+
+    function clearSession() {
+        state.token = null;
+        state.user = null;
+        state.bookings = [];
+        storeSet('eventease_token', null);
+    }
+
+    // ---------- Toast ----------
+    function toast(message, type = 'success') {
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = message;
+        $('#toastWrap').appendChild(el);
+        setTimeout(() => {
+            el.classList.add('out');
+            setTimeout(() => el.remove(), 300);
+        }, 3800);
+    }
+
+    // ---------- Modal ----------
+    const backdrop = $('#modalBackdrop');
+    const modalBox = $('#modalBox');
+    let resolveConfirm = null;
+
+    function openModal(html, { wide = false } = {}) {
+        modalBox.className = 'modal' + (wide ? ' wide' : '');
+        modalBox.innerHTML = html;
+        backdrop.classList.remove('hidden');
+        document.body.classList.add('no-scroll');
+        const first = $('input, select, textarea, button.primary', modalBox);
+        if (first) setTimeout(() => first.focus(), 30);
+    }
+
+    function closeModal() {
+        backdrop.classList.add('hidden');
+        modalBox.innerHTML = '';
+        document.body.classList.remove('no-scroll');
+        if (resolveConfirm) {
+            resolveConfirm(false);
+            resolveConfirm = null;
+        }
+    }
+
+    backdrop.addEventListener('mousedown', (e) => {
+        if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) closeModal();
+    });
+
+    function confirmDialog({ title, message, confirmText = 'Confirm', danger = false }) {
+        return new Promise((resolve) => {
+            resolveConfirm = resolve;
+            openModal(`
+                <h3>${esc(title)}</h3>
+                <p class="muted">${esc(message)}</p>
+                <div class="modal-actions">
+                    <button class="btn-sm ghost" data-action="close-modal">Go back</button>
+                    <button class="btn-sm ${danger ? 'danger' : 'primary'}" data-action="confirm-yes">${esc(confirmText)}</button>
+                </div>
+            `);
+        });
+    }
+
+    function busy(button, on, text) {
+        if (!button) return;
+        if (on) {
+            button.dataset.label = button.textContent;
+            button.textContent = text || 'Please wait...';
+            button.disabled = true;
+        } else {
+            button.textContent = button.dataset.label || button.textContent;
+            button.disabled = false;
+        }
+    }
+
+    // ---------- Header ----------
+    function renderHeader() {
+        const box = $('#headerActions');
+        if (state.user) {
+            box.innerHTML = `
+                <span class="user-pill"><span class="avatar">${esc(state.user.name.charAt(0).toUpperCase())}</span>
+                    <span class="user-name">${esc(state.user.name)}</span>
+                    <em>${ROLE_LABEL[state.user.role]}</em></span>
+                <button class="btn-sm ghost-light" data-action="logout">Logout</button>`;
+            $('#navDashboard').classList.remove('hidden');
+        } else {
+            box.innerHTML = `
+                <button class="btn-sm ghost-light" data-action="open-auth" data-mode="login">Login</button>
+                <button class="btn-sm gold" data-action="open-auth" data-mode="register">Register</button>`;
+            $('#navDashboard').classList.add('hidden');
+        }
+    }
+
+    $('#menuBtn').addEventListener('click', () => {
+        const open = $('#siteHeader').classList.toggle('menu-open');
+        $('#menuBtn').setAttribute('aria-expanded', String(open));
+    });
+
+    // ---------- Auth ----------
+    function openAuth(mode = 'login', note = '') {
+        const isLogin = mode === 'login';
+        openModal(`
+            <button class="modal-x" data-action="close-modal" aria-label="Close">×</button>
+            <div class="auth-tabs">
+                <button class="${isLogin ? 'on' : ''}" data-action="open-auth" data-mode="login">Login</button>
+                <button class="${!isLogin ? 'on' : ''}" data-action="open-auth" data-mode="register">Register</button>
+            </div>
+            ${note ? `<p class="note">${esc(note)}</p>` : ''}
+            ${isLogin ? `
+            <form id="loginForm" novalidate>
+                <label>Email<input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required></label>
+                <label>Password<input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required></label>
+                <p class="form-error" id="authError"></p>
+                <button type="submit" class="btn-sm primary block">Login</button>
+                <p class="hint">Admin and organizer accounts also login here.</p>
+            </form>` : `
+            <form id="registerForm" novalidate>
+                <label>Full name<input type="text" id="regName" placeholder="Enter full name" autocomplete="name" required></label>
+                <label>Email<input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required></label>
+                <label>Phone number<input type="tel" id="regPhone" placeholder="0300-1234567" autocomplete="tel" required></label>
+                <label>Password<input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required></label>
+                <p class="form-error" id="authError"></p>
+                <button type="submit" class="btn-sm primary block">Create Account</button>
+            </form>`}
+        `);
+
+        const form = $(isLogin ? '#loginForm' : '#registerForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errBox = $('#authError');
+            errBox.textContent = '';
+            const btn = $('button[type=submit]', form);
+
+            let payload;
+            if (isLogin) {
+                payload = { email: $('#loginEmail').value.trim(), password: $('#loginPassword').value };
+                if (!payload.email || !payload.password) { errBox.textContent = 'Please enter your email and password.'; return; }
+            } else {
+                payload = {
+                    name: $('#regName').value.trim(),
+                    email: $('#regEmail').value.trim(),
+                    phone: $('#regPhone').value.trim(),
+                    password: $('#regPassword').value,
+                };
+                if (!payload.name || !payload.email || !payload.phone || !payload.password) { errBox.textContent = 'Please fill in all fields.'; return; }
+                if (payload.password.length < 6) { errBox.textContent = 'Password must be at least 6 characters.'; return; }
+            }
+
+            busy(btn, true);
+            try {
+                const data = await api(isLogin ? '/auth/login' : '/auth/register', { method: 'POST', body: payload });
+                state.token = data.token;
+                state.user = data.user;
+                storeSet('eventease_token', data.token);
+                closeModal();
+                toast(isLogin ? `Welcome back, ${data.user.name}!` : 'Registration successful. Welcome to EventEase!');
+                renderHeader();
+                renderEvents();
+                state.tab = 'events';
+                await loadDashboard({ scroll: true });
+            } catch (err) {
+                errBox.textContent = err.message;
+                busy(btn, false);
+            }
+        });
+    }
+
+    function logout() {
+        clearSession();
+        renderHeader();
+        renderEvents();
+        loadDashboard();
+        toast('You have logged out successfully.', 'info');
+        location.hash = '#home';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Events ----------
+    async function loadEvents() {
+        try {
+            const data = await api('/events');
+            state.events = data.events;
+            state.categories = data.categories;
+            renderChips();
+            renderEvents();
+            renderHeroStats();
+        } catch (err) {
+            $('#eventContainer').innerHTML = `<div class="empty error-box">${esc(err.message)}</div>`;
+        }
+    }
+
+    function renderHeroStats() {
+        const upcoming = state.events.filter((e) => !e.isPast);
+        $('#statEvents').textContent = upcoming.length;
+        $('#statCities').textContent = new Set(state.events.map((e) => e.location.trim().toLowerCase())).size;
+        $('#statSeats').textContent = upcoming.reduce((s, e) => s + e.seatsLeft, 0).toLocaleString('en-PK');
+    }
+
+    function renderChips() {
+        const cats = ['All', ...state.categories.filter((c) => state.events.some((e) => e.category === c))];
+        $('#categoryChips').innerHTML = cats
+            .map((c) => `<button class="chip ${state.category === c ? 'on' : ''}" data-action="category" data-cat="${esc(c)}">${esc(c)}</button>`)
+            .join('');
+    }
+
+    function priceText(ev) {
+        const prices = ev.packages.map((p) => p.price);
+        const min = Math.min(...prices);
+        const max = Math.max(...prices);
+        return min === max ? money(min) : `${money(min)} - ${Number(max).toLocaleString('en-PK')}`;
+    }
+
+    function eventCard(ev) {
+        const pct = Math.min(100, Math.round((ev.booked / ev.capacity) * 100));
+        const soldOut = ev.seatsLeft === 0;
+        const disabled = ev.isPast || soldOut;
+        const label = ev.isPast ? 'Event Ended' : soldOut ? 'Sold Out' : 'Book Now';
+        const select = ev.packages.length > 1 && !disabled ? `
+            <select id="package-${ev.id}" aria-label="Choose package">
+                ${ev.packages.map((p, i) => `<option value="${i}">${esc(p.name)} - ${money(p.price)}</option>`).join('')}
+            </select>` : '';
+        return `
+        <article class="event-card ${ev.isPast ? 'is-past' : ''}">
+            <div class="card-top">
+                <span class="card-icon">${esc(ev.icon)}</span>
+                <span class="cat-tag">${esc(ev.category)}</span>
+            </div>
+            <h3>${esc(ev.name)}</h3>
+            <p class="meta">📅 ${esc(fmtDate(ev.date))}</p>
+            <p class="meta">📍 ${esc(ev.location)}</p>
+            ${ev.description ? `<p class="desc">${esc(ev.description)}</p>` : ''}
+            <div class="seats">
+                <div class="bar"><i style="width:${pct}%"></i></div>
+                <small>${soldOut ? 'No seats left' : `${ev.seatsLeft} of ${ev.capacity} seats left`}</small>
+            </div>
+            <p class="price">${esc(priceText(ev))}</p>
+            ${select}
+            <button class="btn-sm primary block" data-action="book" data-id="${ev.id}" ${disabled ? 'disabled' : ''}>${label}</button>
+        </article>`;
+    }
+
+    function renderEvents() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.events.filter((e) => {
+            const matchCat = state.category === 'All' || e.category === state.category;
+            const matchText = !q || [e.name, e.location, e.category, e.description].some((t) => (t || '').toLowerCase().includes(q));
+            return matchCat && matchText;
+        });
+        const box = $('#eventContainer');
+        if (state.events.length === 0) {
+            box.innerHTML = '<div class="empty">No events are available right now. Please check back soon.</div>';
+        } else if (list.length === 0) {
+            box.innerHTML = '<div class="empty">No events match your search.</div>';
+        } else {
+            box.innerHTML = list.map(eventCard).join('');
+        }
+    }
+
+    $('#searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderEvents();
+    });
+
+    // ---------- Booking ----------
+    function startBooking(eventId) {
+        const ev = state.events.find((e) => e.id === eventId);
+        if (!ev) return;
+
+        if (!state.user) {
+            openAuth('login', 'Please login or register to book this event.');
+            return;
+        }
+        if (state.user.role !== 'user') {
+            toast('Only customer accounts can book events. You are logged in as ' + ROLE_LABEL[state.user.role] + '.', 'error');
+            return;
+        }
+
+        const select = $('#package-' + eventId);
+        const packageIndex = select ? Number(select.value) : 0;
+        const pkg = ev.packages[packageIndex];
+
+        openModal(`
+            <button class="modal-x" data-action="close-modal" aria-label="Close">×</button>
+            <h3>Confirm your booking</h3>
+            <div class="summary">
+                <div class="summary-icon">${esc(ev.icon)}</div>
+                <div>
+                    <strong>${esc(ev.name)}</strong>
+                    <p>📅 ${esc(fmtDate(ev.date))}</p>
+                    <p>📍 ${esc(ev.location)}</p>
+                    <p>🎁 ${esc(pkg.name)} package</p>
+                </div>
+            </div>
+            <div class="total"><span>Total</span><strong>${money(pkg.price)}</strong></div>
+            <p class="hint">Your seat is reserved right away. You can pay now or later from your dashboard.</p>
+            <div class="modal-actions">
+                <button class="btn-sm ghost" data-action="close-modal">Cancel</button>
+                <button class="btn-sm primary" data-action="confirm-booking" data-id="${ev.id}" data-pkg="${packageIndex}">Confirm Booking</button>
+            </div>
+        `);
+    }
+
+    async function confirmBooking(button) {
+        busy(button, true, 'Booking...');
+        try {
+            await api('/bookings', { method: 'POST', body: { eventId: Number(button.dataset.id), packageIndex: Number(button.dataset.pkg) } });
+            closeModal();
+            toast('Booking successful! Status: Pending. You can pay from your dashboard.');
+            await Promise.all([loadEvents(), loadDashboard({ scroll: true })]);
+        } catch (err) {
+            busy(button, false);
+            toast(err.message, 'error');
+            loadEvents();
+        }
+    }
+
+    function openPayModal(bookingId) {
+        const b = state.bookings.find((x) => x.id === bookingId);
+        if (!b) return;
+        openModal(`
+            <button class="modal-x" data-action="close-modal" aria-label="Close">×</button>
+            <h3>Payment</h3>
+            <div class="summary">
+                <div>
+                    <strong>${esc(b.eventName)}</strong>
+                    <p>${esc(b.packageName)} package</p>
+                </div>
+            </div>
+            <div class="total"><span>Amount</span><strong>${money(b.price)}</strong></div>
+            <form id="payForm">
+                <div class="pay-options">
+                    ${PAY_METHODS.map((m, i) => `
+                        <label class="pay-option"><input type="radio" name="method" value="${esc(m)}" ${i === 0 ? 'checked' : ''}><span>${esc(m)}</span></label>`).join('')}
+                </div>
+                <p class="hint">Demo payment: no real money is charged and no card details are stored.</p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-sm ghost" data-action="close-modal">Not now</button>
+                    <button type="submit" class="btn-sm primary">Pay ${money(b.price)}</button>
+                </div>
+            </form>
+        `);
+        $('#payForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = $('button[type=submit]', e.target);
+            const method = $('input[name=method]:checked', e.target).value;
+            busy(btn, true, 'Processing...');
+            try {
+                const { booking } = await api(`/bookings/${bookingId}/pay`, { method: 'POST', body: { method } });
+                closeModal();
+                toast(booking.paymentStatus === 'Paid'
+                    ? `Payment received! Reference: ${booking.paymentRef}`
+                    : 'Saved. You will pay in cash on the event day.');
+                await loadDashboard();
+            } catch (err) {
+                busy(btn, false);
+                toast(err.message, 'error');
+            }
+        });
+    }
+
+    async function cancelMyBooking(id) {
+        const ok = await confirmDialog({
+            title: 'Cancel this booking?',
+            message: 'Your seat will be released. If you already paid, the organizer will arrange your refund.',
+            confirmText: 'Yes, cancel booking',
+            danger: true,
+        });
+        if (!ok) return;
+        try {
+            await api(`/bookings/${id}/cancel`, { method: 'PATCH' });
+            closeModal();
+            toast('Booking cancelled.', 'info');
+            await Promise.all([loadEvents(), loadDashboard()]);
+        } catch (err) {
+            toast(err.message, 'error');
+        }
+    }
+
+    async function setBookingStatus(id, status) {
+        if (status === 'Cancelled') {
+            const ok = await confirmDialog({
+                title: 'Cancel this booking?',
+                message: 'The customer will see the booking as cancelled and the seat becomes available again.',
+                confirmText: 'Cancel booking',
+                danger: true,
+            });
+            if (!ok) return;
+            closeModal();
+        }
+        try {
+            await api(`/bookings/${id}/status`, { method: 'PATCH', body: { status } });
+            toast('Booking ' + status.toLowerCase() + '.');
+            await Promise.all([loadEvents(), loadDashboard()]);
+        } catch (err) {
+            toast(err.message, 'error');
+        }
+    }
+
+    // ---------- Dashboard ----------
+    const badge = (text, kind) => `<span class="badge ${kind}">${esc(text)}</span>`;
+    const statusBadge = (s) => badge(s, 'st-' + s.toLowerCase());
+    const payBadge = (s) => badge(s, 'pay-' + s.toLowerCase().replace(/\s+/g, '-'));
+
+    async function loadDashboard({ scroll = false } = {}) {
+        const box = $('#dashboardContent');
+        if (!state.user) {
+            box.innerHTML = `
+                <p class="muted">Please login to view your dashboard.</p>
+                <button class="btn-sm primary" data-action="open-auth" data-mode="login">Login</button>`;
+            return;
+        }
+        if (scroll) $('#dashboard').scrollIntoView({ behavior: 'smooth' });
+        if (!state.bookings.length && !state.stats) box.innerHTML = '<div class="loading">Loading your dashboard...</div>';
+
+        try {
+            if (state.user.role === 'user') {
+                state.bookings = (await api('/bookings/mine')).bookings;
+            } else {
+                const [s, b] = await Promise.all([api('/admin/stats'), api('/bookings')]);
+                state.stats = s.stats;
+                state.bookings = b.bookings;
+                if (state.user.role === 'admin') state.users = (await api('/admin/users')).users;
+            }
+            renderDashboard();
+        } catch (err) {
+            if (state.user) box.innerHTML = `<div class="empty error-box">${esc(err.message)}</div>`;
+        }
+    }
+
+    function statCards(items) {
+        return `<div class="stat-grid">${items.map(([label, value, hint]) => `
+            <div class="stat"><span>${esc(label)}</span><strong>${esc(value)}</strong>${hint ? `<small>${esc(hint)}</small>` : ''}</div>`).join('')}</div>`;
+    }
+
+    function dashHead(title, sub) {
+        return `
+        <div class="dash-head">
+            <div><h3>${esc(title)}</h3><p class="muted">${esc(sub)}</p></div>
+            <button class="btn-sm ghost" data-action="logout">Logout</button>
+        </div>`;
+    }
+
+    function renderDashboard() {
+        const box = $('#dashboardContent');
+        if (!state.user) return;
+        const role = state.user.role;
+        if (role === 'user') box.innerHTML = userDashboardHTML();
+        else box.innerHTML = staffDashboardHTML(role);
+    }
+
+    // ----- Customer -----
+    function userDashboardHTML() {
+        const all = state.bookings;
+        const live = all.filter((b) => b.status !== 'Cancelled');
+        const paid = live.filter((b) => b.paymentStatus === 'Paid').reduce((s, b) => s + b.price, 0);
+        const due = live.filter((b) => b.paymentStatus !== 'Paid').reduce((s, b) => s + b.price, 0);
+
+        return `
+        ${dashHead('Welcome, ' + state.user.name + '!', state.user.email)}
+        ${statCards([
+            ['Total bookings', all.length],
+            ['Confirmed', all.filter((b) => b.status === 'Confirmed').length],
+            ['Total paid', money(paid)],
+            ['Amount due', money(due)],
+        ])}
+        <h4 class="sub-title">My Bookings</h4>
+        ${all.length === 0
+            ? `<div class="empty">You have no bookings yet. <a href="#events">Browse events</a> to make your first booking.</div>`
+            : `<div class="booking-list">${all.map(myBookingCard).join('')}</div>`}`;
+    }
+
+    function myBookingCard(b) {
+        const canPay = b.status !== 'Cancelled' && (b.paymentStatus === 'Unpaid' || b.paymentStatus === 'Pay Later');
+        const canCancel = b.status !== 'Cancelled';
+        return `
+        <div class="booking-card ${b.status === 'Cancelled' ? 'dim' : ''}">
+            <div class="booking-main">
+                <h5>${esc(b.eventName)}</h5>
+                <p>📅 ${esc(fmtDate(b.eventDate))} &nbsp; 📍 ${esc(b.eventLocation)}</p>
+                <p>🎁 ${esc(b.packageName)} · <strong>${money(b.price)}</strong></p>
+                <p class="badges">${statusBadge(b.status)} ${payBadge(b.paymentStatus)}
+                    ${b.paymentMethod ? `<small>via ${esc(b.paymentMethod)}${b.paymentRef ? ' · Ref ' + esc(b.paymentRef) : ''}</small>` : ''}</p>
+                ${b.note ? `<p class="note-line">${esc(b.note)}</p>` : ''}
+            </div>
+            <div class="booking-actions">
+                ${canPay ? `<button class="btn-sm primary" data-action="pay" data-id="${b.id}">Pay Now</button>` : ''}
+                ${canCancel ? `<button class="btn-sm ghost danger-text" data-action="cancel-booking" data-id="${b.id}">Cancel</button>` : ''}
+            </div>
+        </div>`;
+    }
+
+    // ----- Admin / Organizer -----
+    function staffDashboardHTML(role) {
+        const s = state.stats || {};
+        const isAdmin = role === 'admin';
+        const tabs = [['events', isAdmin ? 'All Events' : 'My Events'], ['bookings', 'Bookings']];
+        if (isAdmin) tabs.push(['users', 'Users']);
+        if (!tabs.some(([k]) => k === state.tab)) state.tab = 'events';
+
+        const cards = isAdmin
+            ? [['Total events', s.events], ['Customers', s.users], ['Bookings', s.bookings], ['Revenue', money(s.revenue)]]
+            : [['My events', s.events], ['Bookings', s.bookings], ['Pending', s.pending], ['Revenue', money(s.revenue)]];
+
+        return `
+        ${dashHead(isAdmin ? 'Welcome, Admin!' : 'Welcome, Organizer!', state.user.email)}
+        ${statCards(cards)}
+        <div class="tabs">
+            ${tabs.map(([k, label]) => `<button class="${state.tab === k ? 'on' : ''}" data-action="dash-tab" data-tab="${k}">${label}</button>`).join('')}
+        </div>
+        ${state.tab === 'events' ? eventsTabHTML(isAdmin) : ''}
+        ${state.tab === 'bookings' ? bookingsTabHTML() : ''}
+        ${state.tab === 'users' && isAdmin ? usersTabHTML() : ''}`;
+    }
+
+    function eventsTabHTML(isAdmin) {
+        const list = isAdmin ? state.events : state.events.filter((e) => e.organizerId === state.user.id);
+        return `
+        <div class="tab-head">
+            <h4 class="sub-title">${isAdmin ? 'Manage All Events' : 'Manage My Events'}</h4>
+            <button class="btn-sm primary" data-action="new-event">+ Add Event</button>
+        </div>
+        ${list.length === 0 ? '<div class="empty">No events yet. Click "Add Event" to create your first one.</div>' : `
+        <div class="table-wrap"><table>
+            <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Seats</th><th>Price</th>${isAdmin ? '<th>Organizer</th>' : ''}<th>Actions</th></tr></thead>
+            <tbody>${list.map((e) => `
+                <tr>
+                    <td data-label="Event"><strong>${esc(e.icon)} ${esc(e.name)}</strong><br><small class="muted">${esc(e.category)}</small></td>
+                    <td data-label="Date">${esc(fmtDate(e.date))}${e.isPast ? ' <span class="badge st-cancelled">Ended</span>' : ''}</td>
+                    <td data-label="Location">${esc(e.location)}</td>
+                    <td data-label="Seats">${e.booked} / ${e.capacity}</td>
+                    <td data-label="Price">${esc(priceText(e))}</td>
+                    ${isAdmin ? `<td data-label="Organizer">${esc(e.organizerName)}</td>` : ''}
+                    <td data-label="Actions" class="row-actions">
+                        <button class="btn-sm ghost" data-action="edit-event" data-id="${e.id}">Edit</button>
+                        <button class="btn-sm ghost danger-text" data-action="delete-event" data-id="${e.id}">Delete</button>
+                    </td>
+                </tr>`).join('')}</tbody>
+        </table></div>`}`;
+    }
+
+    function bookingsTabHTML() {
+        const f = state.bookingFilter;
+        const list = state.bookings.filter((b) => f === 'All' || b.status === f);
+        return `
+        <div class="tab-head">
+            <h4 class="sub-title">${state.user.role === 'admin' ? 'All Bookings' : 'Bookings for My Events'}</h4>
+            <select id="bookingFilter" aria-label="Filter bookings">
+                ${['All', 'Pending', 'Confirmed', 'Cancelled'].map((s) => `<option ${f === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+        </div>
+        ${list.length === 0 ? '<div class="empty">No bookings to show.</div>' : `
+        <div class="table-wrap"><table>
+            <thead><tr><th>Customer</th><th>Event</th><th>Package</th><th>Amount</th><th>Status</th><th>Payment</th><th>Actions</th></tr></thead>
+            <tbody>${list.map((b) => `
+                <tr>
+                    <td data-label="Customer"><strong>${esc(b.userName)}</strong><br><small class="muted">${esc(b.userEmail)}</small></td>
+                    <td data-label="Event">${esc(b.eventName)}<br><small class="muted">${esc(fmtDate(b.eventDate))}</small></td>
+                    <td data-label="Package">${esc(b.packageName)}</td>
+                    <td data-label="Amount">${money(b.price)}</td>
+                    <td data-label="Status">${statusBadge(b.status)}</td>
+                    <td data-label="Payment">${payBadge(b.paymentStatus)}${b.paymentMethod ? `<br><small class="muted">${esc(b.paymentMethod)}</small>` : ''}</td>
+                    <td data-label="Actions" class="row-actions">
+                        ${b.status === 'Pending' ? `<button class="btn-sm primary" data-action="set-status" data-id="${b.id}" data-status="Confirmed">Confirm</button>` : ''}
+                        ${b.status !== 'Cancelled' ? `<button class="btn-sm ghost danger-text" data-action="set-status" data-id="${b.id}" data-status="Cancelled">Cancel</button>` : '<span class="muted">-</span>'}
+                    </td>
+                </tr>`).join('')}</tbody>
+        </table></div>`}`;
+    }
+
+    function usersTabHTML() {
+        return `
+        <div class="tab-head"><h4 class="sub-title">Registered Users</h4></div>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Bookings</th><th>Actions</th></tr></thead>
+            <tbody>${state.users.map((u) => {
+                const me = u.id === state.user.id;
+                return `
+                <tr>
+                    <td data-label="Name"><strong>${esc(u.name)}</strong>${me ? ' <span class="badge st-confirmed">You</span>' : ''}</td>
+                    <td data-label="Email">${esc(u.email)}</td>
+                    <td data-label="Phone">${esc(u.phone || '-')}</td>
+                    <td data-label="Role">
+                        <select data-role-user="${u.id}" ${me ? 'disabled' : ''} aria-label="Role for ${esc(u.name)}">
+                            ${['user', 'organizer', 'admin'].map((r) => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td data-label="Bookings">${u.bookings}</td>
+                    <td data-label="Actions" class="row-actions">
+                        ${me ? '<span class="muted">-</span>' : `<button class="btn-sm ghost danger-text" data-action="delete-user" data-id="${u.id}">Delete</button>`}
+                    </td>
+                </tr>`;
+            }).join('')}</tbody>
+        </table></div>
+        <p class="hint">Tip: change a user's role to <b>Organizer</b> to let them create and manage their own events.</p>`;
+    }
+
+    // ---------- Event form (admin / organizer) ----------
+    function openEventForm(eventId = null) {
+        const ev = eventId ? state.events.find((e) => e.id === eventId) : null;
+        const pk = ev ? ev.packages : [{ name: 'Standard', price: '' }];
+        const rows = [0, 1, 2].map((i) => pk[i] || { name: '', price: '' });
+        const cats = state.categories.length ? state.categories : ['Other'];
+
+        openModal(`
+            <button class="modal-x" data-action="close-modal" aria-label="Close">×</button>
+            <h3>${ev ? 'Edit Event' : 'Add New Event'}</h3>
+            <form id="eventForm" novalidate>
+                <label>Event name<input type="text" id="evName" maxlength="80" value="${esc(ev ? ev.name : '')}" placeholder="e.g. Wedding Event" required></label>
+                <div class="grid-2">
+                    <label>Category<select id="evCategory">${cats.map((c) => `<option ${ev && ev.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+                    <label>Date<input type="date" id="evDate" value="${esc(ev ? ev.date : '')}" ${ev ? '' : `min="${todayISO()}"`} required></label>
+                </div>
+                <div class="grid-2">
+                    <label>Location<input type="text" id="evLocation" maxlength="80" value="${esc(ev ? ev.location : '')}" placeholder="e.g. Lahore" required></label>
+                    <label>Total seats<input type="number" id="evCapacity" min="1" max="100000" value="${esc(ev ? ev.capacity : '')}" placeholder="e.g. 100" required></label>
+                </div>
+                <label>Icon
+                    <div class="icon-pick">${ICONS.map((ic) => `<label><input type="radio" name="icon" value="${ic}" ${(ev ? ev.icon : '🎉') === ic ? 'checked' : ''}><span>${ic}</span></label>`).join('')}</div>
+                </label>
+                <label>Description<textarea id="evDescription" rows="3" maxlength="600" placeholder="Tell people what to expect...">${esc(ev ? ev.description : '')}</textarea></label>
+                <div class="pkg-head">Packages <small>(1 to 3, leave unused rows empty)</small></div>
+                ${rows.map((r, i) => `
+                    <div class="grid-2 pkg-row">
+                        <input type="text" class="pkgName" maxlength="30" placeholder="${['Basic', 'Standard', 'Premium'][i]}" value="${esc(r.name)}" aria-label="Package ${i + 1} name">
+                        <input type="number" class="pkgPrice" min="1" placeholder="Price (Rs.)" value="${esc(r.price)}" aria-label="Package ${i + 1} price">
+                    </div>`).join('')}
+                <p class="form-error" id="evError"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-sm ghost" data-action="close-modal">Cancel</button>
+                    <button type="submit" class="btn-sm primary">${ev ? 'Save Changes' : 'Add Event'}</button>
+                </div>
+            </form>
+        `, { wide: true });
+
+        $('#eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const err = $('#evError');
+            err.textContent = '';
+            const packages = [];
+            const names = $$('.pkgName');
+            const prices = $$('.pkgPrice');
+            for (let i = 0; i < names.length; i++) {
+                const name = names[i].value.trim();
+                const price = prices[i].value.trim();
+                if (!name && !price) continue;
+                if (!name || !price || Number(price) <= 0) { err.textContent = 'Each package needs both a name and a price above 0.'; return; }
+                packages.push({ name, price: Number(price) });
+            }
+            if (packages.length === 0) { err.textContent = 'Please add at least one package with a price.'; return; }
+
+            const body = {
+                name: $('#evName').value.trim(),
+                category: $('#evCategory').value,
+                date: $('#evDate').value,
+                location: $('#evLocation').value.trim(),
+                capacity: Number($('#evCapacity').value),
+                icon: ($('input[name=icon]:checked') || {}).value || '🎉',
+                description: $('#evDescription').value.trim(),
+                packages,
+            };
+            if (!body.name || !body.date || !body.location || !body.capacity) { err.textContent = 'Please fill in all required fields.'; return; }
+
+            const btn = $('button[type=submit]', e.target);
+            busy(btn, true, 'Saving...');
+            try {
+                await api(ev ? `/events/${ev.id}` : '/events', { method: ev ? 'PUT' : 'POST', body });
+                closeModal();
+                toast(ev ? 'Event updated.' : 'New event added successfully!');
+                await Promise.all([loadEvents(), loadDashboard()]);
+            } catch (ex) {
+                err.textContent = ex.message;
+                busy(btn, false);
+            }
+        });
+    }
+
+    async function deleteEvent(id) {
+        const ev = state.events.find((e) => e.id === id);
+        if (!ev) return;
+        const ok = await confirmDialog({
+            title: 'Delete "' + ev.name + '"?',
+            message: ev.booked > 0
+                ? `${ev.booked} booking(s) will be cancelled (paid ones are marked for refund). This cannot be undone.`
+                : 'This event will be removed permanently.',
+            confirmText: 'Delete event',
+            danger: true,
+        });
+        if (!ok) return;
+        closeModal();
+        try {
+            await api('/events/' + id, { method: 'DELETE' });
+            toast('Event deleted.', 'info');
+            await Promise.all([loadEvents(), loadDashboard()]);
+        } catch (err) {
+            toast(err.message, 'error');
+        }
+    }
+
+    async function deleteUser(id) {
+        const u = state.users.find((x) => x.id === id);
+        if (!u) return;
+        const ok = await confirmDialog({
+            title: 'Delete ' + u.name + '?',
+            message: 'Their account and all of their bookings will be removed permanently.',
+            confirmText: 'Delete user',
+            danger: true,
+        });
+        if (!ok) return;
+        closeModal();
+        try {
+            await api('/admin/users/' + id, { method: 'DELETE' });
+            toast('User deleted.', 'info');
+            await Promise.all([loadEvents(), loadDashboard()]);
+        } catch (err) {
+            toast(err.message, 'error');
+        }
+    }
+
+    // ---------- Click / change delegation ----------
+    document.addEventListener('click', async (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) {
+            if (e.target.closest('#mainNav a')) $('#siteHeader').classList.remove('menu-open');
+            return;
+        }
+        const id = Number(el.dataset.id);
+        switch (el.dataset.action) {
+            case 'open-auth': openAuth(el.dataset.mode || 'login'); break;
+            case 'logout': logout(); break;
+            case 'close-modal': closeModal(); break;
+            case 'confirm-yes':
+                if (resolveConfirm) { const r = resolveConfirm; resolveConfirm = null; r(true); }
+                break;
+            case 'category': state.category = el.dataset.cat; renderChips(); renderEvents(); break;
+            case 'book': startBooking(id); break;
+            case 'confirm-booking': confirmBooking(el); break;
+            case 'pay': openPayModal(id); break;
+            case 'cancel-booking': cancelMyBooking(id); break;
+            case 'set-status': setBookingStatus(id, el.dataset.status); break;
+            case 'dash-tab': state.tab = el.dataset.tab; renderDashboard(); break;
+            case 'new-event': openEventForm(); break;
+            case 'edit-event': openEventForm(id); break;
+            case 'delete-event': deleteEvent(id); break;
+            case 'delete-user': deleteUser(id); break;
+            default: break;
+        }
+    });
+
+    document.addEventListener('change', async (e) => {
+        if (e.target.id === 'bookingFilter') {
+            state.bookingFilter = e.target.value;
+            renderDashboard();
+        }
+        const roleUser = e.target.dataset && e.target.dataset.roleUser;
+        if (roleUser) {
+            try {
+                await api(`/admin/users/${roleUser}/role`, { method: 'PATCH', body: { role: e.target.value } });
+                toast('User role updated.');
+                await loadDashboard();
+            } catch (err) {
+                toast(err.message, 'error');
+                loadDashboard();
+            }
+        }
+    });
+
+    // ---------- Start ----------
+    async function start() {
+        renderHeader();
+        await loadEvents();
+        if (state.token) {
+            try {
+                state.user = (await api('/auth/me')).user;
+            } catch (err) {
+                if (state.token) { /* network problem: keep token, try again later */ }
+            }
+        }
+        renderHeader();
+        renderEvents();
+        await loadDashboard();
+    }
+
+    start();
+})();
+
+</script>
+</body>
+</html>
